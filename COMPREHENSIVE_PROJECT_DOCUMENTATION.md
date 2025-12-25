@@ -63,33 +63,33 @@ graph TD
 
 ## 3. Directory Structure
 
-The project is organized into a monorepo-style structure with the backend API serving as the root, and the frontend application nested within.
+The repository now positions the backend API at the root, with the frontend application distributed as a submodule under the `app/schemas/Frontend` directory to maintain a coherent mono-repository suitable for academic assessment.
 
 ```text
-python_api/
-├── app/
-│   ├── api/                # API Endpoints and Dependencies
-│   │   ├── deps/           # Dependency Injection (DB Session)
-│   │   └── routers/        # Route Handlers (Admins, Products, Orders, etc.)
-│   ├── core/               # Core Configuration (Settings, DB Setup)
-│   ├── crud/               # Database Access Layer (Create, Read, Update, Delete)
-│   ├── models/             # SQLAlchemy Database Models (Tables)
-│   ├── schemas/            # Pydantic Data Schemas (Request/Response Models)
-│   │   └── Frontend/       # React Frontend Application
-│   │       ├── public/     # Static Assets
-│   │       └── src/        # Source Code
-│   │           ├── api/    # Axios API Client & Service Functions
-│   │           ├── components/ # Reusable UI Components
-│   │           ├── context/    # Global State (Auth)
-│   │           ├── pages/      # Application Views/Routes
-│   │           └── types.ts    # TypeScript Type Definitions
-│   ├── database_triggers.py # Custom Audit Log Triggers
-│   ├── sync_backups.py      # Database Backup Utility
-│   └── main.py              # Application Entry Point
-├── check_data.py           # Utility to inspect DB state
-├── seed_db.py              # Script to populate DB with initial data
-├── requirements.txt        # Python Dependencies
-└── SQLQuery.sql            # Raw SQL Schema/Queries
+app/
+├── api/                # API Endpoints and Dependencies
+│   ├── deps/           # Dependency Injection (DB Session)
+│   └── routers/        # Route Handlers (Admins, Products, Orders, etc.)
+├── core/               # Core Configuration (Settings, DB Setup)
+├── crud/               # Database Access Layer (Create, Read, Update, Delete)
+├── models/             # SQLAlchemy Database Models (Tables)
+├── schemas/            # Pydantic Data Schemas (Request/Response Models)
+│   └── Frontend/       # React Frontend Application
+│       ├── public/     # Static Assets
+│       └── src/        # Source Code
+│           ├── api/    # Axios API Client & Service Functions
+│           ├── components/ # Reusable UI Components
+│           ├── context/    # Global State (Auth)
+│           ├── pages/      # Application Views/Routes
+│           └── types.ts    # TypeScript Type Definitions
+├── database_triggers.py # Custom Audit Log Triggers
+├── sync_backups.py      # Database Backup Utility
+└── main.py              # Application Entry Point
+.env                      # Local environment parameters (development only)
+check_data.py             # Utility to inspect DB state
+seed_db.py                # Script to populate DB with initial data
+requirements.txt          # Python Dependencies
+game.db                   # SQLite database snapshot for evaluation
 ```
 
 ---
@@ -283,17 +283,17 @@ The frontend is a Single Page Application (SPA) built with React.
 -   Node.js 18+
 
 ### Backend Setup
-1.  Navigate to `python_api`.
+1.  Navigate to the repository root.
 2.  Create virtual environment: `python -m venv .venv`.
 3.  Activate: `.venv\Scripts\activate` (Windows) or `source .venv/bin/activate` (Mac/Linux).
 4.  Install dependencies: `pip install -r requirements.txt`.
-5.  Initialize DB: `python seed_db.py` (Creates `db.sqlite3` and populates initial data).
+5.  Initialize DB: `python seed_db.py` (creates or refreshes `game.db` with reproducible data).
 6.  Run Server: `uvicorn app.main:app --reload`.
     -   API will be available at `http://localhost:8000`.
     -   Docs at `http://localhost:8000/docs`.
 
 ### Frontend Setup
-1.  Navigate to `python_api/app/schemas/Frontend`.
+1.  Navigate to `app/schemas/Frontend`.
 2.  Install dependencies: `npm install`.
 3.  Run Dev Server: `npm run dev`.
 4.  Access App: `http://localhost:5173`.
